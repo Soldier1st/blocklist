@@ -1,0 +1,28 @@
+# --------------------------------------------------------------
+#  AdGuard DNS filter – Firebase (block everything except FCM)
+# --------------------------------------------------------------
+
+# -----------------------------------------------------------------
+#  WHITELIST – keep FCM endpoints reachable (must be first!)
+# -----------------------------------------------------------------
+@@||fcm.googleapis.com^$dnsrewrite=NOANSWER
+@@||firebaseinstallations.googleapis.com^$dnsrewrite=NOANSWER   # needed for token exchange
+@@||firebaseappcheck.googleapis.com^$dnsrewrite=NOANSWER      # some apps use App Check for safety
+
+# -----------------------------------------------------------------
+#  BLOCK – all other Firebase/Google APIs you likely don’t need
+# -----------------------------------------------------------------
+||firebase.googleapis.com^$dnsrewrite=NOANSWER
+||firebaseapp.com^$dnsrewrite=NOANSWER
+||*.firebaseapp.com^$dnsrewrite=NOANSWER
+||*.googleapis.com/firebase^$dnsrewrite=NOANSWER
+||firebaseinstallations.googleapis.com^$dnsrewrite=NOANSWER
+||firebaseappcheck.googleapis.com^$dnsrewrite=NOANSWER
+||firebaseanalytics.googleapis.com^$dnsrewrite=NOANSWER
+||firebaseremoteconfig.googleapis.com^$dnsrewrite=NOANSWER
+||crashlytics.googleapis.com^$dnsrewrite=NOANSWER
+||firebaseperf.googleapis.com^$dnsrewrite=NOANSWER
+||firebaseauth.googleapis.com^$dnsrewrite=NOANSWER
+||identitytoolkit.googleapis.com^$dnsrewrite=NOANSWER
+||firebasestorage.googleapis.com^$dnsrewrite=NOANSWER
+||firebasemessaging.googleapis.com^$dnsrewrite=NOANSWER   # (optional – already covered by whitelist)
